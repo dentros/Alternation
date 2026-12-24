@@ -1,5 +1,5 @@
 {
-  "title": "Alternation: code and data for The Coordination Gap (v1.1.0)",
+  "title": "Alternation: code and data for The Coordination Gap (v1.1.1)",
   "upload_type": "software",
   "description": "<p>Code and data for &quot;The Coordination Gap&quot; paper</p>",
   "creators": [
@@ -10,5 +10,5 @@
   ],
   "license": "gpl-3.0",
   "access_right": "open",
-  "version": "v1.1.0"
+  "version": "v1.1.1"
 }

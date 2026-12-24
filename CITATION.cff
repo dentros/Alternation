@@ -4,8 +4,8 @@ message: >-
   software archive.
 title: "Alternation: code and data for The Coordination Gap"
 type: software
-version: v1.1.0
-date-released: 2026-11-25
+version: v1.1.1
+date-released: 2026-12-24
 doi: 10.5281/zenodo.18528890
 authors:
   - family-names: Papadopoulos

@@ -623,7 +623,7 @@ def run_single_experiment_worker(experiment_params):
             # Theory-based episodes calculation
             num_episodes = calculate_episodes_theory_based(num_agents, BASE_EPISODES)
             print(f"  [Process {os.getpid()}] Theory-based: {num_agents} agents, {state_type}, {reward_type} - {num_episodes} episodes")
-            result = run_q_learning_experiment(num_agents, num_episodes, state_type, reward_type, decay_schedule='exponential')
+            result = run_q_learning_experiment(num_agents, num_episodes, state_type, reward_type, decay_schedule='linear')
         else:
             # Adaptive threshold-based approach
             print(f"  [Process {os.getpid()}] Adaptive: {num_agents} agents, {state_type}, {reward_type}")

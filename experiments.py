@@ -657,8 +657,13 @@ def run_q_learning_experiment(num_agents, num_episodes, state_type='Type-A', rew
     # Calculate target episode for linear schedule
     target_episode = int(env.epsilon_decay_target * num_episodes)
 
-    # Set decay for other code that accesses it
+    # Set decay for other code that accesses it. This is a per-episode decrement,
+    # not a multiplicative factor.
     env.decay = (0.9 - env.epsilon_min) / target_episode
+
+    # Multiplicative factor for the exponential option. It reaches epsilon_min at
+    # target_episode, where the linear schedule also arrives.
+    exp_decay_factor = (env.epsilon_min / 0.9) ** (1.0 / max(1, target_episode))
     print(f"Will reach epsilon_min={env.epsilon_min} at episode {target_episode} (schedule: {decay_schedule})")
 
     # Initialize tracking variables
@@ -674,9 +679,9 @@ def run_q_learning_experiment(num_agents, num_episodes, state_type='Type-A', rew
         env.current_episode = episode
 
         if decay_schedule == 'exponential':
-            # Exponential epsilon decay
+            # Exponential epsilon decay to the same floor at the same episode
             if env.epsilon > env.epsilon_min:
-                env.epsilon = max(env.epsilon_min, env.epsilon * env.decay)
+                env.epsilon = max(env.epsilon_min, env.epsilon * exp_decay_factor)
         else:
             # Direct linear interpolation to epsilon_min by target_episode
             if episode < target_episode:
@@ -1285,7 +1290,7 @@ def run_single_experiment_worker(experiment_params):
             else:
                 # Run Q-Learning experiment
                 print(f"  [Process {os.getpid()}] Theory-based Q-Learning: {num_agents} agents, {state_type}, {reward_type} - {num_episodes} episodes")
-                result = run_q_learning_experiment(num_agents, num_episodes, state_type, reward_type, decay_schedule='exponential')
+                result = run_q_learning_experiment(num_agents, num_episodes, state_type, reward_type, decay_schedule='linear')
         else:
             # Adaptive threshold-based approach (only for Q-Learning for now)
             if agent_type == 'dqn':
